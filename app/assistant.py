@@ -17,9 +17,9 @@ def ask_question(question):
     sources = []
 
     for result in search_results:
-        print("\n--- RETRIEVED ---")
-        print(result["metadata"]["source"])
-        print(result["page_content"][:300])
+        #print("\n--- RETRIEVED ---")
+        #print(result["metadata"]["source"])
+        #print(result["page_content"][:300])
         context_chunks.append(
             f"File: {result['metadata']['source']}\n"
             f"{result['page_content']}"

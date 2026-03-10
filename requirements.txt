@@ -1,18 +1,17 @@
-# ===== Core LangChain =====
+# LangChain
 langchain==0.2.16
 langchain-community==0.2.16
 langchain-text-splitters==0.2.2
-langchain-huggingface==0.0.3
 
-# ===== Embeddings =====
+# Embeddings
 sentence-transformers==2.7.0
 transformers==4.41.2
 huggingface-hub==0.23.2
 
-# ===== Vector DB =====
+# Vector DB
 qdrant-client==1.9.1
 
-# ===== Utilities =====
+# Utilities
 pydantic==2.7.4
 numpy>=1.24.0,<2.0.0
 python-dotenv>=1.0.0
@@ -22,5 +21,5 @@ tree-sitter-languages==1.8.0
 rank-bm25
 tqdm
 
-# ===== LLM =====
+# LLM
 openai>=1.0.0
