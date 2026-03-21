@@ -110,38 +110,59 @@ def hybrid_search(query):
         }]
 
     filters = []
+    vector_results = []
 
-    if query_type == "code":
-        filters.append({
-            "key": "metadata.type",
-            "match": {"value": "code"}
-        })
-
-    elif query_type == "git":
-        filters.append({
-            "key": "metadata.type",
-            "match": {"value": "git"}
-        })
-
-    else:
-        filters.append({
-            "key": "metadata.type",
-            "match": {"value": "doc"}
-        })
+    # --- Code search ---
+    code_filter = {
+        "must": [
+            {"key": "metadata.type", "match": {"value": "code"}}
+        ]
+    }
 
     if language:
-        filters.append({
+        code_filter["must"].append({
             "key": "metadata.language",
             "match": {"value": language}
         })
 
-    vector_results = client.search(
+    code_results = client.search(
         collection_name=COLLECTION_NAME,
         query_vector=query_vector,
-        limit=25,
-        query_filter={"must": filters}
+        limit=12,
+        query_filter=code_filter
     )
 
+    vector_results.extend(code_results)
+
+
+    # --- Docs search ---
+    doc_results = client.search(
+        collection_name=COLLECTION_NAME,
+        query_vector=query_vector,
+        limit=8,
+        query_filter={
+            "must":[
+                {"key":"metadata.type","match":{"value":"doc"}}
+            ]
+        }
+    )
+
+    vector_results.extend(doc_results)
+
+
+    # --- Git search ---
+    git_results = client.search(
+        collection_name=COLLECTION_NAME,
+        query_vector=query_vector,
+        limit=5,
+        query_filter={
+            "must":[
+                {"key":"metadata.type","match":{"value":"git"}}
+            ]
+        }
+    )
+
+    vector_results.extend(git_results)
     keyword_results = keyword_engine.search(query, limit=5)
 
     combined = []
@@ -169,7 +190,7 @@ def hybrid_search(query):
             "metadata": {"source": r["source"]}
         })
 
-    reranked = rerank(query, combined, top_k=5)
+    reranked = rerank(query, combined, top_k=10)
 
     return reranked
 

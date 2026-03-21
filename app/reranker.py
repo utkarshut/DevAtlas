@@ -2,7 +2,7 @@ from sentence_transformers import CrossEncoder
 
 model = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
 
-def rerank(query, documents, top_k=5):
+def rerank(query, documents, top_k=10):
 
     pairs = []
 
