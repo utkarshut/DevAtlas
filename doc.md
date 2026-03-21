@@ -9,7 +9,7 @@ How I built an AI assistant that understands code, documentation, and multiple r
 
 ---
 
-# ## Introduction
+ ## Introduction
 
 I wasn’t working with one codebase.
 
@@ -84,7 +84,7 @@ it completely changed how I interact with code.
 
 ---
 
-# ## The Real Problem: Engineering Knowledge Is Fragmented
+  ## The Real Problem: Engineering Knowledge Is Fragmented
 
 Modern systems are not single repositories anymore.
 
@@ -138,7 +138,7 @@ And that’s exactly why traditional search fails.
 
 ---
 
-# ## The Idea: One Unified AI Brain for Your System
+  ## The Idea: One Unified AI Brain for Your System
 
 Instead of treating each repository separately…
 
@@ -176,7 +176,7 @@ And get:
 
 ---
 
-# ## Architecture: From Raw Data to Intelligence
+  ## Architecture: From Raw Data to Intelligence
 
 The system is built using a multi-stage pipeline:
 
@@ -206,7 +206,7 @@ LLM Answer
 
 ---
 
-# ## Step 1: Data Sources
+  ## Step 1: Data Sources
 
 The system indexes multiple sources:
 
@@ -242,7 +242,7 @@ This turned out to be extremely valuable.
 
 ---
 
-# ## Step 2: Smart Ingestion Pipeline
+  ## Step 2: Smart Ingestion Pipeline
 
 Instead of blindly indexing files, I built a controlled pipeline:
 
@@ -279,7 +279,7 @@ CONTENT:
 
 ---
 
-# ## Step 3: Embeddings + Vector Database
+  ## Step 3: Embeddings + Vector Database
 
 Each chunk is converted into vectors using:
 
@@ -319,7 +319,7 @@ This allows:
 
 ---
 
-# ## Step 4: Hybrid Search (Major Breakthrough)
+  ## Step 4: Hybrid Search (Major Breakthrough)
 
 Initially:
 
@@ -351,7 +351,7 @@ Now system can:
 
 ---
 
-# ## Step 5: Reranking (Accuracy Boost)
+  ## Step 5: Reranking (Accuracy Boost)
 
 After retrieval, results were still noisy.
 
@@ -378,7 +378,7 @@ Now:
 
 ---
 
-# ## Step 6: Concept Intelligence (No Hardcoding)
+  ## Step 6: Concept Intelligence (No Hardcoding)
 
 Instead of writing rules like:
 
@@ -412,7 +412,7 @@ Across all languages.
 
 ---
 
-# ## Step 7: Synthesis Layer (The Real Breakthrough)
+  ## Step 7: Synthesis Layer (The Real Breakthrough)
 
 Earlier problem:
 
@@ -458,7 +458,7 @@ Optimization achieved via:
 
 ---
 
-# ## What Went Wrong (Real Debugging Lessons)
+  ## What Went Wrong (Real Debugging Lessons)
 
 ###  “Not found in documentation”
 
@@ -494,7 +494,7 @@ Optimization achieved via:
 
 ---
 
-# ## Key Lessons
+  ## Key Lessons
 
 ### 1. Retrieval matters more than models
 
@@ -512,7 +512,7 @@ Optimization achieved via:
 
 ---
 
-# ## Why This Matters (2025–2026 Trends)
+  ## Why This Matters (2025–2026 Trends)
 
 This aligns with major shifts:
 
@@ -544,7 +544,7 @@ ask instead of search
 
 ---
 
-# ## Actionable Blueprint
+  ## Actionable Blueprint
 
 If you want to build this:
 
@@ -567,7 +567,7 @@ If you want to build this:
 
 ---
 
-# ## Conclusion
+  ## Conclusion
 
 I didn’t build a search tool.
 
@@ -607,7 +607,7 @@ If this resonated:
 🔁 share with your team
 
 
-# ## Add Before Publishing
+  ## Add Before Publishing
 
 ### 🔗 GitHub Repo
 
@@ -629,7 +629,7 @@ If this resonated:
 * hybrid search logs
 
 
-# ## Tags
+  ## Tags
 
 Artificial Intelligence
 Software Engineering
