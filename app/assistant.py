@@ -25,16 +25,32 @@ def ask_question(question):
             f"{result['page_content']}"
         )
         sources.append(result["metadata"]["source"])
-
+    
     context = "\n\n".join(context_chunks)
-
+    context += "\n\nIMPORTANT: Answer concisely. Avoid long explanations."
     prompt = f"""
-You are an internal engineering assistant.
+You are a senior software architect.
 
-Use ONLY the context below to answer the question.
+Answer in a STRICT structured and concise format.
 
-If the answer is not present say:
-"Not found in documentation."
+Rules:
+- NO paragraphs
+- Use short bullet points
+- Be direct and technical
+- Avoid explanations unless necessary
+- Focus on SIGNAL, not verbosity
+
+Format:
+
+1. Documentation:
+- key points only
+
+2. Code:
+- specific implementations
+- mention file names if possible
+
+3. Pattern:
+- architectural or performance insight
 
 Context:
 {context}

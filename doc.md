@@ -180,27 +180,74 @@ And get:
 
 The system is built using a multi-stage pipeline:
 
-```text
-Data Sources
-   ↓
-Ingestion Pipeline
-   ↓
-Chunking + Enrichment
-   ↓
-Embeddings
-   ↓
-Vector Database (Qdrant)
-   ↓
-Hybrid Search
-   ↓
-Reranking
-   ↓
-Synthesis Layer
-   ↓
-LLM Answer
-```
+**DevAtlas RAG Pipeline – End-to-End Flow**
 
----
+The complete journey from scattered multi-repo data to intelligent, contextual answers happens in this clear sequence:
+
+**Data Sources**  
+→ Multiple Git repositories (Angular components, Java services, shared utilities)  
+→ Markdown documentation (architecture decisions, optimization guides)  
+→ Git commit history & messages
+
+↓
+
+**Ingestion Pipeline**  
+→ Filters out noise (node_modules, build folders, binaries)  
+→ Parses only relevant files and extensions  
+→ Extracts clean, structured content
+
+↓
+
+**Chunking + Enrichment**  
+→ Semantic chunking: splits code/docs into meaningful, context-aware pieces  
+→ Adds rich metadata to every chunk:  
+  • File path & repository name  
+  • Language (TypeScript, Java, etc.)  
+  • Detected concepts (OnPush, dependency_injection, performance, etc.)  
+  • Type (code / documentation)
+
+↓
+
+**Embeddings**  
+→ Converts each enriched chunk into dense vectors  
+→ Model used: **BAAI/bge-small-en** (fast, high-quality for code & English text)
+
+↓
+
+**Vector Database (Qdrant)**  
+→ Stores vectors + full payload (content + metadata)  
+→ Enables scalable indexing, metadata filtering, and fast approximate nearest-neighbor search
+
+↓
+
+**Hybrid Search**  
+→ Combines:  
+  • Semantic vector search (understands meaning & similarity)  
+  • Keyword / full-text search (catches exact symbols, function names, file paths)  
+→ Greatly reduces “not found” or irrelevant results
+
+↓
+
+**Reranking**  
+→ Re-scores initial candidates using a cross-encoder  
+→ Model: **ms-marco-MiniLM-L-6-v2**  
+→ Removes noise and selects only the highest-relevance context chunks
+
+↓
+
+**Synthesis Layer**  
+→ Combines retrieved pieces intelligently:  
+  • WHAT → from documentation  
+  • HOW → from code implementations  
+  • WHY → from detected patterns & concepts  
+→ Rewrites everything into coherent, senior-engineer-level explanations
+
+↓
+
+**LLM Answer**  
+→ Final polished, human-readable response  
+→ Includes explanations, reasoning, code references, file paths, and direct links  
+→ Feels like asking a teammate who already knows the entire system
 
 📌 **[Insert Image: Full architecture diagram of DevAtlas]**
 
